@@ -4,6 +4,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { AuthProvider } from '@/lib/auth';
+import ScrollAnimate from '@/components/ScrollAnimate';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -31,9 +32,9 @@ export default function RootLayout({
       <body className={inter.className}>
         <AuthProvider>
           <Navbar />
-          <main className="main-content">
+          <ScrollAnimate as="main" threshold={0} className="main-content">
             {children}
-          </main>
+          </ScrollAnimate>
           <Footer />
         </AuthProvider>
       </body>
